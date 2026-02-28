@@ -1,0 +1,45 @@
+function sendAcknowledgementEmails() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const header = data[0];
+  
+const नामIndex = header.indexOf("नाम");
+  const emailndex = header.indexOf("email");
+  const प्रकल्पIndex = header.indexOf("प्रकल्प" ); 
+  const जमाराशिIndex = header.indexOf("जमाराशि");
+  const approvalIndex = header.indexOf("Approval Status");
+  const acknowledgmentIndex = header.indexOf("Acknowledgment Sent");
+  
+  
+// Custom message for the email
+  const customMessage = "संस्था के बैंक खाते में जमा हो गई है आपके इस सहयोग के लिए बहुत बहुत आभार।\n\n कृपया इस पत्र को सहयोग राशि की पावती समझा जाये |\n अवगत हों कि वतर्मान वित्तीय वर्ष में, आपके कुल सहयोग के सापेक्ष आयकर का फॉर्म 10 BE, आगामी जून माह तक आपको प्रेषित कर दिया जायेगा। \n\nसंस्था के प्रकल्पों में आप का निरंतर सहयोग मिलता रहेगा, इसका हमें दृढ विश्वास है| \n\nसादर महामंत्री, \n युग भारती";
+
+
+
+  for (let i = 1; i < data.length; i++) {
+    const row = data[i];
+    const नाम  = row[नामIndex];
+    const प्रकल्प = row[प्रकल्पIndex];
+    const जमाराशि = row[जमाराशिIndex]
+        const email = row[emailndex];
+    const approvalStatus = row[approvalIndex];
+    const acknowledgmentSent = row[acknowledgmentIndex];
+
+    
+ 
+
+
+    // Send email only if approved and not already sent
+    if (approvalStatus === "Approved" && acknowledgmentSent !== "Yes") 
+    {
+  const emailSubject = "प्रिय सदस्य आपका सहयोग प्राप्त हुआ !!";
+    const emailBody =  `प्रिय ${नाम},\n ${प्रकल्प}के लिए, आपके द्वारा प्रेषित ${जमाराशि} ${customMessage}`;
+      GmailApp.sendEmail(email, emailSubject, emailBody);
+      
+    
+
+    
+     sheet.getRange(i + 1, acknowledgmentIndex + 1).setValue("Yes"); // Mark acknowledgment sent
+   }
+  }
+}
